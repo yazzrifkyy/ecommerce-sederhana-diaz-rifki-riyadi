@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>LANS Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins';}
+body {background:#f5f9ff; color:#222;}
+
+/* HEADER */
+header {
+    display:flex;
+    justify-content:space-between;
+    padding:20px 50px;
+    background:#01c4ff;
+    color:white;
+}
+
+nav {display:flex; align-items:center;}
+
+nav a {
+    margin-left:20px;
+    color:white;
+    text-decoration:none;
+}
+
+.cart {
+    margin-left:20px;
+    position:relative;
+    cursor:pointer;
+}
+
+.cart span {
+    position:absolute;
+    top:-8px;
+    right:-10px;
+    background:red;
+    border-radius:50%;
+    font-size:12px;
+    padding:2px 6px;
+}
+
+/* HERO */
+.hero {
+    height:90vh;
+    background:linear-gradient(rgba(13,71,161,0.6), rgba(13,71,161,0.8)),
+    url("foto (1) .jpg") center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h2 {font-size:45px;}
+.hero button {
+    margin-top:20px;
+    padding:10px 20px;
+    background:white;
+    color:#0d47a1;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* KATEGORI */
+#kategori {
+    text-align:center;
+    padding:40px;
+}
+
+#kategori button {
+    margin:10px;
+    padding:10px 20px;
+    border:none;
+    background:#0d47a1;
+    color:white;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+/* PRODUK */
+.produk {padding:50px;}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:20px;
+}
+
+.card {
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover {
+    transform:translateY(-8px);
+}
+
+.card img {
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.card button {
+    width:100%;
+    margin-top:10px;
+    background:#0d47a1;
+    color:white;
+    border:none;
+    padding:8px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* CART */
+.sidebar {
+    position:fixed;
+    right:-350px;
+    top:0;
+    width:350px;
+    height:100%;
+    background:white;
+    padding:20px;
+    transition:0.3s;
+    box-shadow:-5px 0 10px rgba(0,0,0,0.2);
+}
+
+.sidebar.active {right:0;}
+
+.item-cart {
+    display:flex;
+    justify-content:space-between;
+    margin:10px 0;
+}
+
+/* FOOTER */
+.footer {
+    background:#0d47a1;
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+
+.contact a {
+    display:inline-block;
+    margin:10px;
+    padding:10px 15px;
+    background:white;
+    border-radius:8px;
+    color:#0d47a1;
+    text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+<h1>Lans SHOES</h1>
+
+<nav>
+<a href="#">Home</a>
+<a href="#produk">Produk</a>
+<a href="#kategori">Kategori</a>
+<a href="#" onclick="toggleCart()">Keranjang</a>
+
+<div class="cart" onclick="toggleCart()">
+<i class="fas fa-shopping-cart"></i>
+<span id="count">0</span>
+</div>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<h2>Selamat Datang di Toko Online</h2>
+<p>Flexing gayamu di NIKE. </p>
+<button onclick="scrollProduk()">Belanja Sekarang</button>
+</div>
+</section>
+
+<!-- KATEGORI -->
+<section id="kategori">
+<h2>Kategori</h2>
+
+<button>Shoes</button>
+<button>T-Shirt</button>
+<button>Jacket</button>
+<button>Sock</button>
+<button>Any</button>
+</section>
+
+<!-- PRODUK -->
+<section class="produk" id="produk">
+<h2 style="text-align:center;">Produk Unggulan</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="Air Max 90.jpg">
+<h3> Air Max 90</h3>
+<p>Rp 2.341.380</p>
+<button onclick="addCart('Album',2341380)">Tambah</button>
+</div>
+
+<div class="card">
+<img src="Pegasus Premium.jpg">
+<h3>Pegasus Premium</h3>
+<p>Rp 3.299.000 </p>
+<button onclick="addCart('Photocard',3299000)">Tambah</button>
+</div>
+
+<div class="card">
+<img src="Zoom Fly 6.jpg">
+<h3>Zoom Fly 6</h3>
+<p>Rp 2.138.000</p>
+<button onclick="addCart('Lightstick',2138000)">Tambah</button>
+</div>
+
+<div class="card">
+<img src="Revolution 8.jpg">
+<h3>Revolution8</h3>
+<p>Rp 900.000</p>
+<button onclick="addCart('Baju',900000)">Tambah</button>
+</div>
+
+<div class="card">
+<img src="Jordan CMT Era.jpg">
+<h3>Jordan CMT Era</h3>
+<p>Rp 1.909.000</p>
+<button onclick="addCart('Uchiwa',1909000)">Tambah</button>
+</div>
+
+</div>
+</section>
+
+<!-- CART -->
+<div class="sidebar" id="cartBox">
+<h2>Keranjang</h2>
+<div id="list"></div>
+<p>Total: Rp <span id="total">0</span></p>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+<h2>LANS Store</h2>
+<p>Contact</p>
+
+<div class="contact">
+<a href="https://wa.me/62895403109101" target="_blank">WhatsApp</a>
+</div>
+
+<p>© 2026 Lans Store</p>
+</footer>
+
+<script>
+let cart = [];
+
+function toggleCart(){
+document.getElementById("cartBox").classList.toggle("active");
+}
+
+function addCart(nama,harga){
+let item = cart.find(p => p.nama === nama);
+
+if(item){
+item.qty++;
+}else{
+cart.push({nama,harga,qty:1});
+}
+renderCart();
+}
+
+function renderCart(){
+let list = document.getElementById("list");
+list.innerHTML = "";
+let total = 0;
+let count = 0;
+
+cart.forEach((item,i)=>{
+total += item.harga * item.qty;
+count += item.qty;
+
+list.innerHTML += `
+<div class="item-cart">
+<div>${item.nama}<br>Rp ${item.harga}</div>
+<div>
+<button onclick="kurang(${i})">-</button>
+${item.qty}
+<button onclick="tambahQty(${i})">+</button>
+</div>
+</div>
+`;
+});
+
+document.getElementById("total").innerText = total;
+document.getElementById("count").innerText = count;
+}
+
+function tambahQty(i){
+cart[i].qty++;
+renderCart();
+}
+
+function kurang(i){
+cart[i].qty--;
+if(cart[i].qty<=0){
+cart.splice(i,1);
+}
+renderCart();
+}
+
+function scrollProduk(){
+document.getElementById("produk").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
